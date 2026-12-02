@@ -382,7 +382,7 @@ def _serve_live(handler, video_id, height):
         return
 
     handler.send_response(200)
-    handler.send_header("Content-Type", content_type)
+    handler.send_header("Content-Type", "video/mp4")
     handler.send_header("Transfer-Encoding", "chunked")
     handler.send_header("Cache-Control", "no-store")
     handler.end_headers()
