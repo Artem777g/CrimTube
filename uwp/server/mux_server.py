@@ -179,6 +179,12 @@ def start_stream(video_id, height):
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
+    def handle_one_request(self):
+        try:
+            BaseHTTPRequestHandler.handle_one_request(self)
+        except (ConnectionResetError, BrokenPipeError, ConnectionAbortedError):
+            self.close_connection = True
+
     def log_message(self, fmt, *args):
         print("[%s] %s" % (self.address_string(), fmt % args), flush=True)
 
